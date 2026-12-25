@@ -2504,6 +2504,7 @@ class Scene(Emitter):
             "start_ts": scene.start_ts,
             "help": scene.help,
             "experimental": scene.experimental,
+            "perspectives": scene.perspectives.model_dump(),
             "writing_style_template": scene.writing_style_template,
             "agent_persona_templates": scene.agent_persona_templates,
             "visual_style_template": scene.visual_style_template,

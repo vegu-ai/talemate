@@ -39,6 +39,19 @@ def save_scene(persistence_scene_factory):
     return scene, plugin, messages, payload
 
 
+async def test_perspectives_survive_save_and_reload(
+    save_scene, persistence_scene_factory
+):
+    scene, plugin, _, payload = save_scene
+    scene.perspectives.default = "Third person, past tense"
+    scene.perspectives.player = "Second person, present tense"
+    await plugin.handle(payload)
+    data = json.loads(Path(scene.full_path).read_text())
+    fresh = persistence_scene_factory()
+    await load_scene_from_data(fresh, data, name=scene.full_path)
+    assert fresh.perspectives == scene.perspectives
+
+
 async def test_save_receipt_follows_real_persistence_and_reload(
     save_scene, persistence_scene_factory
 ):
